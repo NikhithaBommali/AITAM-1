@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rolodex</title>
+  <link rel="stylesheet" href="rolodex.css">
+</head>
+<body>
+  <header class="page-header">
+    <div class="header-inner">
+      <div>
+        <p class="eyebrow">Local contact book</p>
+        <h1>Rolodex</h1>
+        <p class="subtitle">Save, search, view, edit, and delete contacts in your browser.</p>
+      </div>
+      <a class="home-link" href="Index.html">Back to home</a>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="panel form-panel" aria-labelledby="contact-form-heading">
+      <div class="panel-heading">
+        <h2 id="contact-form-heading">Add or edit contact</h2>
+        <p>Fields marked with <span aria-hidden="true">*</span> are required.</p>
+      </div>
+
+      <form id="contact-form" novalidate>
+        <input type="hidden" id="contact-id">
+
+        <div class="field-group">
+          <label for="name">Name *</label>
+          <input id="name" name="name" type="text" autocomplete="name" required>
+        </div>
+
+        <div class="field-group">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" inputmode="email">
+        </div>
+
+        <div class="field-group">
+          <label for="phone">Phone</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel">
+        </div>
+
+        <div class="field-group">
+          <label for="company">Company</label>
+          <input id="company" name="company" type="text" autocomplete="organization">
+        </div>
+
+        <div class="field-group">
+          <label for="notes">Notes</label>
+          <textarea id="notes" name="notes" rows="5"></textarea>
+        </div>
+
+        <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+
+        <div class="form-actions">
+          <button type="submit" class="primary-button" id="save-button">Save contact</button>
+          <button type="button" class="secondary-button" id="reset-button">Clear form</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel list-panel" aria-labelledby="contact-list-heading">
+      <div class="panel-heading">
+        <div>
+          <h2 id="contact-list-heading">Contacts</h2>
+          <p>Search by contact name.</p>
+        </div>
+        <div class="search-wrap">
+          <label for="search" class="search-label">Search contacts</label>
+          <input id="search" type="search" placeholder="Search by name">
+        </div>
+      </div>
+
+      <div id="list-status" class="empty-state" role="status" aria-live="polite"></div>
+      <ul id="contact-list" class="contact-list" aria-label="Saved contacts"></ul>
+    </section>
+
+    <section class="panel detail-panel" aria-labelledby="contact-detail-heading">
+      <div class="panel-heading">
+        <h2 id="contact-detail-heading">Contact details</h2>
+        <p>Select a contact to review details.</p>
+      </div>
+
+      <div id="detail-content" class="detail-content" tabindex="-1"></div>
+    </section>
+  </main>
+
+  <dialog id="delete-dialog" aria-labelledby="delete-dialog-title">
+    <form method="dialog" class="dialog-content">
+      <h2 id="delete-dialog-title">Delete contact?</h2>
+      <p id="delete-dialog-message">This action cannot be undone.</p>
+      <div class="dialog-actions">
+        <button type="button" class="secondary-button" id="cancel-delete-button">Cancel</button>
+        <button type="button" class="danger-button" id="confirm-delete-button">Delete</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="rolodex.js"></script>
+</body>
+</html>

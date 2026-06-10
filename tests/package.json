@@ -1,0 +1,11 @@
+{
+  "name": "rolodex-qa-tests",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@playwright/test": "^1.54.2"
+  },
+  "scripts": {
+    "test:e2e": "playwright test"
+  }
+}
